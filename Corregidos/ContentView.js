@@ -75,7 +75,7 @@ export class ContentView {
   #pendienteAfinador = false;
 
   // Elementos
-  #barra; #titulo; #btnBiblioteca; #btnCatalogo; #barraLateral; #btnColapsar; #barraApp; #btnVistaPartitura; #btnVistaTab; #btnAlejar; #btnAcercar; #btnPlay;
+  #barra; #titulo; #btnReportar; #btnBiblioteca; #btnCatalogo; #barraLateral; #btnColapsar; #barraApp; #btnVistaPartitura; #btnVistaTab; #btnAlejar; #btnAcercar; #btnPlay;
   #btnTema; #btnIdioma; #menuIdiomas; #btnPanel; #entradaArchivo;
   #lienzo; #vacio; #listaBiblioteca; #iframe; #escenario;
   #lateral; #lcd; #bpmInput; #btnTap; #btnAcentos; #btnMarcha; #selectCompas;
@@ -148,10 +148,17 @@ export class ContentView {
         h('path', { d: 'M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h4l1.7 2h6.3a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linejoin': 'round' })));
     btnAbrir.addEventListener('click', () => this.#entradaArchivo.click());
     this.#titulo = h('div', { class: 'titulo' }, 'Lector de partituras');
+    this.#btnReportar = h('button', { class: 'boton boton-reportar', title: 'Reportar partitura', 'aria-label': 'Reportar partitura', hidden: true }, '⚑');
+    this.#btnReportar.addEventListener('click', () => {
+      const asunto = `Partitura reportada: ${this.#nombreDocumento || 'sin título'}`;
+      const cuerpo = `Se ha reportado esta partitura desde Notara.\n\nPartitura: ${this.#nombreDocumento || 'sin título'}\nURL: ${window.location.href}`;
+      window.location.href = `mailto:ismaelmateo464@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    });
 
     this.#barra = h('header', { class: 'barra' },
       h('div', { class: 'toolbar-brand' }, h('img', { class: 'logo', src: 'icono.png', alt: 'Notara' }), h('span', {}, 'Notara')),
       this.#titulo,
+      this.#btnReportar,
       h('div', { class: 'grupo' }, this.#btnAlejar, this.#btnAcercar),
       h('div', { class: 'grupo' }, this.#btnVistaPartitura, this.#btnVistaTab, this.#btnPlay, btnAbrir, this.#btnPanel),
       this.#entradaArchivo,
@@ -683,6 +690,7 @@ export class ContentView {
     this.#btnBiblioteca.classList.toggle('activo', !this.#enCatalogo && !hayDocumento);
     this.#btnCatalogo.classList.toggle('activo', this.#enCatalogo);
     this.#btnVistaPartitura.hidden = !enPartitura;
+    this.#btnReportar.hidden = !enPartitura;
     this.#btnVistaTab.hidden = !enPartitura;
     this.#btnVistaTab.disabled = !enPartitura || !this.#score.tieneTablatura;
     this.#btnVistaPartitura.classList.toggle('activo', this.#mostrarPartitura);
