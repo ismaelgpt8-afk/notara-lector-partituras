@@ -150,9 +150,7 @@ export class ContentView {
     this.#titulo = h('div', { class: 'titulo' }, 'Lector de partituras');
     this.#btnReportar = h('button', { class: 'boton boton-reportar', title: 'Reportar partitura', 'aria-label': 'Reportar partitura', hidden: true }, '⚑');
     this.#btnReportar.addEventListener('click', () => {
-      const asunto = `Partitura reportada: ${this.#nombreDocumento || 'sin título'}`;
-      const cuerpo = `Se ha reportado esta partitura desde Notara.\n\nPartitura: ${this.#nombreDocumento || 'sin título'}\nURL: ${window.location.href}`;
-      window.location.href = `mailto:ismaelmateo464@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      window.open('https://docs.google.com/forms/d/1PFNTf5XCnuBAXGWvK2saGsT7oG5088xmjticIu2SCFw/viewform', '_blank', 'noopener');
     });
 
     this.#barra = h('header', { class: 'barra' },
